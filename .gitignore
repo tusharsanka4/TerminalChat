@@ -1,0 +1,32 @@
+# Local caches and build output
+.cache/
+/bin/
+/dist/
+*.exe
+*.exe~
+*.test
+*.test.exe
+
+# Test coverage and profiling output
+/coverage/
+coverage.out
+coverage.html
+*.prof
+*.pprof
+
+# Local environment files (may contain database credentials)
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Logs and editor temporary files
+*.log
+*.swp
+*.swo
+*~
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

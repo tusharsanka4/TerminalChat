@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: chat # Username
+      POSTGRES_PASSWORD: password123 # Password: change this before the first start
+      POSTGRES_DB: websocket_chat
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - chat_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chat -d websocket_chat"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  chat_data:
